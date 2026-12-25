@@ -1,46 +1,72 @@
 <div align="center">
   <img src="./cyber-banner.png" width="100%" alt="Purple neon cyberpunk digital forensics workstation">
-
   <h1>Hi 👋, I'm Bharath Kumar S</h1>
-  <p><strong>Cybersecurity · Digital Forensics · Python</strong></p>
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=1000&color=A855F7&center=true&vCenter=true&width=680&lines=Cybersecurity+%26+Digital+Forensics;Python+Developer;Network+Security+Enthusiast;Learn.+Build.+Investigate.+Secure." alt="Cybersecurity, Digital Forensics and Python">
+  <p><b>Cybersecurity • Digital Forensics • Python</b></p>
+  <img src="https://komarev.com/ghpvc/?username=Baru2379&label=Profile+views&color=9333ea&style=flat-square" alt="Profile views">
 </div>
 
 ---
 
-### 👨‍💻 About Me
+## 💻 About Me
 
-- Cybersecurity and digital forensics student
-- Interested in computer networks, ethical hacking, and AI
-- Building Python-based forensic tools and practical security projects
+```text
+$ whoami
+Bharath Kumar S — Cybersecurity & Digital Forensics student
+$ interests
+Python | Network Security | Digital Evidence | AI
+$ focus
+Build practical tools. Investigate evidence. Verify integrity.
+```
 
-### 🛠️ Languages & Tools
+## 🛡️ Technical Toolkit
 
-![Python](https://img.shields.io/badge/Python-8000FF?style=for-the-badge&logo=python&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-111111?style=for-the-badge&logo=linux&logoColor=white)
-![Wireshark](https://img.shields.io/badge/Wireshark-8000FF?style=for-the-badge&logo=wireshark&logoColor=white)
-![Arduino](https://img.shields.io/badge/Arduino-111111?style=for-the-badge&logo=arduino&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-8000FF?style=for-the-badge&logo=github&logoColor=white)
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=python,cpp,linux,arduino,git,github,vscode&theme=dark" alt="Python, C++, Linux, Arduino, Git, GitHub, VS Code">
+</div>
 
-### 🚀 My Projects
+![Wireshark](https://img.shields.io/badge/Wireshark-7C3AED?style=for-the-badge&logo=wireshark&logoColor=white)
+![Digital Forensics](https://img.shields.io/badge/Digital%20Forensics-111827?style=for-the-badge&logo=files&logoColor=white)
+![SHA-256](https://img.shields.io/badge/SHA--256-7C3AED?style=for-the-badge)
+![ESP32 BLE](https://img.shields.io/badge/ESP32%20BLE-111827?style=for-the-badge&logo=espressif&logoColor=white)
 
-| Project | Description |
+## 🚀 Featured Projects
+
+| Project | What it does |
 |---|---|
-| [RecoverIt](https://github.com/Baru2379/RecoverIt) | Disk forensic file carving, recovery logs and SHA-256 integrity checks |
-| [Mobile Device Presence Detection](https://github.com/Baru2379/Mobile-Device-Presence-Detection) | ESP32 BLE-based forensic monitoring, evidence logging and analysis |
-| [CPU Microprogramming Simulator](https://github.com/Baru2379/CPU-Microprogramming-Simulator) | Python-based CPU architecture simulator with a GUI and tests |
-
-### 📊 GitHub Statistics
+| [**RecoverIt**](https://github.com/Baru2379/RecoverIt) | JPEG/PDF file carving, evidence logs and SHA-256 integrity checks |
+| [**Mobile Device Presence Detection**](https://github.com/Baru2379/Mobile-Device-Presence-Detection) | ESP32 BLE device monitoring, evidence acquisition and Python dashboard |
+| [**CPU Microprogramming Simulator**](https://github.com/Baru2379/CPU-Microprogramming-Simulator) | CPU architecture, ALU, control unit, Tkinter GUI and unit tests |
 
 <div align="center">
+  <a href="https://github.com/Baru2379/RecoverIt"><img width="48%" src="https://github-readme-stats.vercel.app/api/pin/?username=Baru2379&amp;repo=RecoverIt&amp;theme=tokyonight" alt="RecoverIt"></a>
+  <a href="https://github.com/Baru2379/Mobile-Device-Presence-Detection"><img width="48%" src="https://github-readme-stats.vercel.app/api/pin/?username=Baru2379&amp;repo=Mobile-Device-Presence-Detection&amp;theme=tokyonight" alt="Mobile Device Presence Detection"></a>
+  <a href="https://github.com/Baru2379/CPU-Microprogramming-Simulator"><img width="48%" src="https://github-readme-stats.vercel.app/api/pin/?username=Baru2379&amp;repo=CPU-Microprogramming-Simulator&amp;theme=tokyonight" alt="CPU Microprogramming Simulator"></a>
+</div>
 
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=Baru2379&show_icons=true&theme=tokyonight)
+## 📊 GitHub Dashboard
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Baru2379&layout=compact&theme=tokyonight)
+<div align="center">
+  <img width="55%" src="https://github-readme-stats.vercel.app/api?username=Baru2379&amp;show_icons=true&amp;theme=tokyonight" alt="GitHub stats">
+  <img width="42%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Baru2379&amp;layout=compact&amp;theme=tokyonight" alt="Most used languages">
+  <img width="80%" src="https://streak-stats.demolab.com?user=Baru2379&amp;theme=tokyonight" alt="Contribution streak">
+</div>
 
+## 📈 Activity
+
+<div align="center">
+  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Baru2379&amp;bg_color=151321&amp;color=c084fc&amp;line=a855f7&amp;point=e9d5ff&amp;area=true&amp;hide_border=true" alt="GitHub contribution activity graph">
+</div>
+
+## 🏆 Achievements
+
+<div align="center">
+  <img width="100%" src="https://github-profile-trophy.vercel.app/?username=Baru2379&amp;theme=tokyonight&amp;no-frame=true&amp;column=4" alt="GitHub trophies">
 </div>
 
 ---
 
 <div align="center">
-  <strong>Learn. Build. Investigate. Secure.</strong>
+  <b>Learn. Build. Investigate. Secure.</b>
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:17002F,100:9333EA&amp;height=100&amp;section=footer&amp;animation=fadeIn" alt="Purple wave footer">
 </div>
