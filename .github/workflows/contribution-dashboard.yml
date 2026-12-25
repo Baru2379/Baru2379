@@ -1,0 +1,92 @@
+name: Contribution dashboard
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-dashboard
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Generate SVG from GitHub contribution data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import base64, datetime, json, os, urllib.request, urllib.error
+          token = os.environ['GH_TOKEN']
+          repo = os.environ['GH_REPOSITORY']
+          def api(path, data=None, method=None):
+              body = json.dumps(data).encode() if data is not None else None
+              req = urllib.request.Request('https://api.github.com' + path, data=body, method=method,
+                  headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json',
+                           'Content-Type': 'application/json', 'User-Agent': 'profile-dashboard'})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return json.load(response)
+          q = 'query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}'
+          res = api('/graphql', {'query': q, 'variables': {'login': repo.split('/')[0]}})
+          if res.get('errors'):
+              raise RuntimeError(res['errors'])
+          calendar = res['data']['user']['contributionsCollection']['contributionCalendar']
+          weeks = calendar['weeks']
+          cells = []
+          for i, week in enumerate(weeks):
+              for day in week['contributionDays']:
+                  date = datetime.date.fromisoformat(day['date'])
+                  cells.append((i, (date.weekday()+1)%7, day['contributionCount']))
+          palette = ['#272437','#5b21b6','#7c3aed','#a855f7','#d8b4fe']
+          def color(n):
+              return palette[0 if n == 0 else 1 if n < 3 else 2 if n < 6 else 3 if n < 10 else 4]
+          def text(x,y,s,size=15,fill='#e9d5ff'):
+              return f'<text x="{x}" y="{y}" fill="{fill}" font-family="monospace" font-size="{size}">{s}</text>'
+          parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="355" viewBox="0 0 900 355" role="img" aria-label="Contribution calendar and isometric activity">',
+                   '<rect width="900" height="355" rx="15" fill="#151321"/>',
+                   text(26,30,'CONTRIBUTION SNAKE',19),
+                   text(26,52,f"{calendar['totalContributions']} contributions in GitHub calendar",13,'#c084fc')]
+          for i,j,n in cells:
+              x,y = 26+i*16, 66+j*16
+              parts.append(f'<rect x="{x}" y="{y}" width="12" height="12" rx="2" fill="{color(n)}"/>')
+          # A moving dash travels along the calendar rows; no external code or scripts.
+          xs = [32+16*i for i in range(len(weeks))]
+          coords = [(x,72+16*j) for j in range(7) for x in (xs if j%2==0 else xs[::-1])]
+          path = 'M' + ' L'.join(f'{x},{y}' for x,y in coords)
+          length = 7*(len(weeks)-1)*16+6*16
+          parts.append(f'<path d="{path}" fill="none" stroke="#67e8f9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="34 {length}" stroke-dashoffset="34"><animate attributeName="stroke-dashoffset" from="34" to="-{length}" dur="18s" repeatCount="indefinite"/></path>')
+          parts.append(text(26,204,'3D CONTRIBUTION TERRAIN',19))
+          parts.append(text(26,224,'Bar height corresponds to daily contributions.',13,'#c084fc'))
+          # Render a real isometric bar for each day, from back to front.
+          for i,j,n in sorted(cells,key=lambda c:(c[0]+c[1],c[0])):
+              x = 45+i*14+j*7
+              y = 290+j*6
+              h = min(n*6,42) if n else 1
+              top = y-h
+              p = color(n)
+              parts.extend([f'<polygon points="{x},{top} {x+7},{top-4} {x+14},{top} {x+7},{top+4}" fill="{p}"/>',
+                            f'<polygon points="{x},{top} {x+7},{top+4} {x+7},{y+4} {x},{y}" fill="#5b21b6" opacity="{0.85 if n else 0.22}"/>',
+                            f'<polygon points="{x+7},{top+4} {x+14},{top} {x+14},{y} {x+7},{y+4}" fill="{p}" opacity=".6"/>'])
+          parts.append('</svg>')
+          svg = ''.join(parts).encode()
+          path = '/repos/' + repo + '/contents/contribution-dashboard.svg'
+          payload = {'message': 'Refresh contribution dashboard', 'content': base64.b64encode(svg).decode(), 'branch': 'main'}
+          try:
+              current = api(path + '?ref=main')
+              if base64.b64decode(current['content']) == svg:
+                  print('Dashboard already up to date')
+                  raise SystemExit(0)
+              payload['sha'] = current['sha']
+          except urllib.error.HTTPError as e:
+              if e.code != 404:
+                  raise
+          api(path, payload, 'PUT')
+          print('Contribution dashboard updated')
+          PY
