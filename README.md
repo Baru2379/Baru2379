@@ -2,7 +2,7 @@
   <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:17002F,100:9333EA&amp;height=170&amp;section=header&amp;text=Bharath%20Kumar%20S&amp;fontSize=42&amp;fontColor=FFFFFF&amp;animation=fadeIn&amp;fontAlignY=38" alt="Bharath Kumar S — purple animated header">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=600&amp;size=22&amp;duration=3000&amp;pause=1000&amp;color=A855F7&amp;center=true&amp;vCenter=true&amp;width=680&amp;lines=Cybersecurity+%26+Digital+Forensics;Python+Developer;Network+Security+Enthusiast;Learn.+Build.+Investigate.+Secure." alt="Animated introduction">
   <p><img src="https://komarev.com/ghpvc/?username=Baru2379&amp;label=Profile+views&amp;color=9333ea&amp;style=flat-square" alt="Profile views"></p>
-  <img src="./cyber-banner.png" width="100%" alt="Purple neon digital forensics workstation">
+  <img src="./cyber-banner-live.gif" width="100%" alt="Looping animated purple cyberpunk digital forensics workstation">
 </div>
 
 ## 👨‍💻 About Me
