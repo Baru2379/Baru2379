@@ -52,17 +52,20 @@ Build practical tools. Investigate evidence. Verify integrity.
   <img width="80%" src="https://streak-stats.demolab.com?user=Baru2379&amp;theme=tokyonight" alt="Contribution streak">
 </div>
 
-## 📈 Activity
+## 📈 Contribution Visualizer
 
 <div align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Baru2379&amp;bg_color=151321&amp;color=c084fc&amp;line=a855f7&amp;point=e9d5ff&amp;area=true&amp;hide_border=true" alt="GitHub contribution activity graph">
+  <img width="100%" src="./contribution-dashboard.svg" alt="Animated contribution snake and 3D contribution terrain">
 </div>
 
-## 🏆 Achievements
+[![Daily contribution refresh](https://github.com/Baru2379/Baru2379/actions/workflows/contribution-dashboard.yml/badge.svg)](https://github.com/Baru2379/Baru2379/actions/workflows/contribution-dashboard.yml)
 
-<div align="center">
-  <img width="100%" src="https://github-profile-trophy.vercel.app/?username=Baru2379&amp;theme=tokyonight&amp;no-frame=true&amp;column=4" alt="GitHub trophies">
-</div>
+## 🏆 Milestones
+
+- Built three public technical projects in Python and embedded systems.
+- Implemented SHA-256 evidence integrity verification in forensic projects.
+- Passed 11 ALU unit tests and 2 CPU integration tests.
+- Published and merged a first GitHub pull request.
 
 ---
 
